@@ -1,35 +1,88 @@
-# Alexa Voice Assistant
+### Alexa Voice Assistant (Mini)
 
-## Overview
+A lightweight Alexa-style voice assistant built with Streamlit, OpenAI Whisper, and a custom ML intent classifier. The app records speech, converts it to text, detects user intent, performs an action, and replies with text-to-speech.
 
-A Python-based voice assistant inspired by Alexa that performs voice-controlled tasks using speech recognition and text-to-speech technologies.
+### Key Features
 
-## Key Features
+1. Voice Input
 
-* Voice command recognition
-* Text-to-speech responses
-* Open websites and applications
-* Search information online
-* Play music on command
-* Tell date, time, and weather
-* Interactive conversational interface
+   Records audio directly from the microphone using sounddevice.
 
-## Tech Stack
+2. Speech-to-Text
 
-* Python
-* SpeechRecognition
-* pyttsx3
-* Wikipedia API
-* Webbrowser Module
-* Datetime Module
+   Uses OpenAI Whisper (base model) for accurate transcription.
 
-## Project Highlights
+3. Intent Classification
 
-* Implemented Natural Language Processing for command handling
-* Integrated multiple APIs and Python libraries
-* Automated daily tasks through voice interaction
-* Designed a user-friendly hands-free assistant
+   Trains a custom TF-IDF + MLPClassifier model on command prompts and intents.
 
-## Skills Demonstrated
+4. Action Execution
 
-Python Programming • API Integration • NLP • Automation • Speech Processing • Problem Solving
+   Supports actions such as:
+
+   * Play music on YouTube
+
+   * Open websites (YouTube, Google, etc.)
+
+   * Fetch news headlines
+
+   * Tell date & time
+
+   * Tell jokes
+
+   * Handle general web search queries
+
+5. Text-to-Speech Response
+
+   Responds audibly using pyttsx3.
+
+6. Interactive UI
+
+   Built with Streamlit for a simple one-click experience.
+
+### Tech Stack
+
+| Category           | Tools/Libraries                      |
+| ------------------ | ------------------------------------ |
+| Frontend           | Streamlit                            |
+| Audio Processing   | sounddevice, scipy.io.wavfile        |
+| Speech Recognition | OpenAI Whisper                       |
+| Machine Learning   | scikit-learn (TF-IDF, MLPClassifier) |
+| Text-to-Speech     | pyttsx3                              |
+| Utilities          | pandas, datetime, webbrowser, random |
+
+### Project Workflow
+
+1. User records a voice command.
+
+2. Audio is transcribed to text with Whisper.
+
+3. Text is vectorized using TF-IDF.
+
+4. MLP classifier predicts the user intent.
+
+5. Corresponding action is executed.
+
+6. Assistant responds via text and speech.
+
+### Sample Intents
+
+| Intent       | Example Command             |
+| ------------ | --------------------------- |
+| play_music   | “Play some music”           |
+| open_website | “Open YouTube”              |
+| news         | “Show me the news”          |
+| date_time    | “What time is it?”          |
+| jokes_fun    | “Tell me a joke”            |
+| general_qa   | “What is machine learning?” |
+
+
+### Future Improvements
+
+* Add wake-word detection (“Hey Alexa”).
+
+* Use larger Whisper models for better accuracy.
+
+* Expand the intent dataset and actions.
+
+* Deploy on cloud for cross-platform access.
